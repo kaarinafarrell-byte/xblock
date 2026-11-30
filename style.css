@@ -1,0 +1,233 @@
+/* ===== X-Block LED Code — shared styles ===== */
+:root {
+  --bg: #0f1420;
+  --panel: #182033;
+  --panel-2: #1f2940;
+  --text: #eef2f8;
+  --muted: #a9b4c8;
+  --red: #e63946;
+  --green: #2ec27e;
+  --blue: #4c8dff;
+  --code-bg: #0b0f18;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Candy-cane stripe across the top of every page */
+.stripe {
+  height: 10px;
+  background: repeating-linear-gradient(
+    -45deg, var(--red) 0 16px, #ffffff 16px 32px
+  );
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+/* ----- Header ----- */
+header.site {
+  text-align: center;
+  margin-bottom: 36px;
+}
+header.site h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 0 8px;
+  letter-spacing: 0.5px;
+}
+header.site p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Little row of "LEDs" under the title */
+.leds {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+.leds span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 12px var(--c);
+  animation: glow 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+@keyframes glow {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+
+/* ----- Home page cards ----- */
+.cards {
+  display: grid;
+  gap: 18px;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 24px;
+  background: var(--panel);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.12s, border-color 0.12s, background 0.12s;
+}
+.card:hover, .card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--panel-2);
+  outline: none;
+}
+.card .num {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+}
+.card h2 { margin: 0 0 4px; font-size: 1.4rem; }
+.card p  { margin: 0; color: var(--muted); }
+.card .go { margin-left: auto; font-size: 1.8rem; color: var(--accent); }
+
+.intro   { --accent: var(--blue); }
+.allon   { --accent: var(--green); }
+.candy   { --accent: var(--red); }
+
+/* ----- Code pages ----- */
+.back {
+  display: inline-block;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 18px;
+  font-size: 1rem;
+}
+.back:hover { color: var(--text); }
+
+.code-header {
+  border-left: 8px solid var(--accent);
+  padding-left: 16px;
+  margin-bottom: 22px;
+}
+.code-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.code-header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.instructions {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.code-box {
+  background: var(--panel);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid var(--panel-2);
+}
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--panel-2);
+}
+.code-toolbar .file {
+  font-family: Consolas, "Courier New", monospace;
+  color: var(--muted);
+}
+
+.copy-btn {
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.08s, filter 0.12s;
+}
+.copy-btn:hover  { filter: brightness(1.1); }
+.copy-btn:active { transform: scale(0.97); }
+.copy-btn.copied { background: var(--green); }
+
+textarea.code {
+  display: block;
+  width: 100%;
+  min-height: 680px;
+  padding: 18px;
+  border: none;
+  resize: vertical;
+  background: var(--code-bg);
+  color: #e6edf3;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+  line-height: 1.55;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+}
+textarea.code:focus { outline: none; }
+
+.tip {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+.tip strong { color: var(--text); }
+
+.nextprev {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+}
+.nextprev a {
+  color: var(--text);
+  text-decoration: none;
+  background: var(--panel);
+  padding: 12px 18px;
+  border-radius: 10px;
+}
+.nextprev a:hover { background: var(--panel-2); }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 48px;
+}

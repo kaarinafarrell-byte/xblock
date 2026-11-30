@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intro Syntax · X-Block LED Code</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="intro">
+  <div class="stripe"></div>
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to all sections</a>
+
+    <div class="code-header">
+      <h1>Intro Syntax</h1>
+      <p>Section 1: Turn on your first three lights.</p>
+    </div>
+
+    <p class="instructions">Please copy and paste this:</p>
+
+    <div class="code-box">
+      <div class="code-toolbar">
+        <span class="file">sketch.ino</span>
+        <button class="copy-btn" data-target="code">Copy Code</button>
+      </div>
+<textarea id="code" class="code" readonly spellcheck="false">
+#include &lt;Adafruit_NeoPixel.h&gt;
+
+#define LED_PIN   6    // the strip's DIN wire goes to pin 6
+#define NUM_LEDS  16   // how many lights are on the strip
+
+Adafruit_NeoPixel strip(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  strip.begin();            // get the strip ready
+  strip.setBrightness(80);  // 0 = off, 255 = brightest
+  strip.clear();            // start with every light off
+
+  // setPixelColor(which light, strip.Color(red, green, blue))
+  strip.setPixelColor(0, strip.Color(255, 0, 0));   // light 0 = red
+  strip.setPixelColor(1, strip.Color(0, 255, 0));   // light 1 = green
+  strip.setPixelColor(2, strip.Color(0, 0, 255));   // light 2 = blue
+
+  strip.show();             // send the colours to the strip
+}
+
+void loop() {
+  // nothing here yet!
+}
+</textarea>
+    </div>
+
+    <div class="tip">
+      <strong>Try it:</strong> Change the numbers inside <code>strip.Color( )</code> to make new colours.
+      Each number goes from 0 to 255. Remember: lights are numbered starting at <strong>0</strong>.
+    </div>
+
+    <div class="nextprev">
+      <a href="index.html">← Home</a>
+      <a href="for-loop.html">Next: For Loop →</a>
+    </div>
+  </div>
+  <script src="copy.js"></script>
+</body>
+</html>
