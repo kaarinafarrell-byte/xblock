@@ -24,24 +24,24 @@
         <button class="copy-btn" data-target="code">Copy Code</button>
       </div>
 <textarea id="code" class="code" readonly spellcheck="false">
-#include &lt;Adafruit_NeoPixel.h&gt;
+#include &lt;FastLED.h&gt;
 
 #define LED_PIN   6    // the strip's DIN wire goes to pin 6
-#define NUM_LEDS  16   // how many lights are on the strip
+#define NUM_LEDS  36   // how many lights are on the strip
 
-Adafruit_NeoPixel strip(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
+CRGB leds[NUM_LEDS];   // one spot in memory for each light
 
 void setup() {
-  strip.begin();            // get the strip ready
-  strip.setBrightness(80);  // 0 = off, 255 = brightest
-  strip.clear();            // start with every light off
+  FastLED.addLeds&lt;WS2812B, LED_PIN, GRB&gt;(leds, NUM_LEDS);  // get the strip ready
+  FastLED.setBrightness(80);  // 0 = off, 255 = brightest
+  FastLED.clear();            // start with every light off
 
-  // setPixelColor(which light, strip.Color(red, green, blue))
-  strip.setPixelColor(0, strip.Color(255, 0, 0));   // light 0 = red
-  strip.setPixelColor(1, strip.Color(0, 255, 0));   // light 1 = green
-  strip.setPixelColor(2, strip.Color(0, 0, 255));   // light 2 = blue
+  // leds[which light] = CRGB(red, green, blue);
+  leds[0] = CRGB(255, 0, 0);  // light 0 = red
+  leds[1] = CRGB(0, 255, 0);  // light 1 = green
+  leds[2] = CRGB(0, 0, 255);  // light 2 = blue
 
-  strip.show();             // send the colours to the strip
+  FastLED.show();             // send the colours to the strip
 }
 
 void loop() {
@@ -51,8 +51,8 @@ void loop() {
     </div>
 
     <div class="tip">
-      <strong>Try it:</strong> Change the numbers inside <code>strip.Color( )</code> to make new colours.
-      Each number goes from 0 to 255. Remember: lights are numbered starting at <strong>0</strong>.
+      <strong>Try it:</strong> Change the numbers inside <code>CRGB( )</code> to make new colours.
+      Each number goes from 0 to 255. Remember: lights are numbered starting at <strong>0</strong>, so the last light is <strong>35</strong>.
     </div>
 
     <div class="nextprev">

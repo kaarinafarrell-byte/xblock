@@ -24,40 +24,40 @@
         <button class="copy-btn" data-target="code">Copy Code</button>
       </div>
 <textarea id="code" class="code" readonly spellcheck="false">
-#include &lt;Adafruit_NeoPixel.h&gt;
+#include &lt;FastLED.h&gt;
 
 #define LED_PIN   6    // the strip's DIN wire goes to pin 6
-#define NUM_LEDS  16   // how many lights are on the strip
+#define NUM_LEDS  36   // how many lights are on the strip
 
-Adafruit_NeoPixel strip(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
+CRGB leds[NUM_LEDS];   // one spot in memory for each light
 
 void setup() {
-  strip.begin();
-  strip.setBrightness(80);
-  strip.clear();
-  strip.show();
+  FastLED.addLeds&lt;WS2812B, LED_PIN, GRB&gt;(leds, NUM_LEDS);
+  FastLED.setBrightness(80);  // 0 = off, 255 = brightest
+  FastLED.clear();            // start with every light off
+  FastLED.show();
 }
 
 void loop() {
   // i starts at 0, goes up by 1 each time, and stops before NUM_LEDS
   for (int i = 0; i &lt; NUM_LEDS; i++) {
-    strip.setPixelColor(i, strip.Color(0, 255, 0));  // light i = green
-    strip.show();
-    delay(100);                                      // wait 0.1 seconds
+    leds[i] = CRGB(0, 255, 0);  // light i = green
+    FastLED.show();
+    delay(100);                 // wait 0.1 seconds
   }
 
-  delay(1000);    // all lights on for 1 second
+  delay(1000);       // all lights on for 1 second
 
-  strip.clear();  // turn everything off
-  strip.show();
-  delay(500);     // then start again
+  FastLED.clear();   // turn everything off
+  FastLED.show();
+  delay(500);        // then start again
 }
 </textarea>
     </div>
 
     <div class="tip">
       <strong>Try it:</strong> Change <code>delay(100)</code> to make the lights fill faster or slower.
-      Want them all to turn on at the <em>same time</em>? Move <code>strip.show();</code> and
+      Want them all to turn on at the <em>same time</em>? Move <code>FastLED.show();</code> and
       <code>delay(100);</code> out of the loop, under the closing <code>}</code>.
     </div>
 

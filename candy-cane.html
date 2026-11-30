@@ -24,33 +24,33 @@
         <button class="copy-btn" data-target="code">Copy Code</button>
       </div>
 <textarea id="code" class="code" readonly spellcheck="false">
-#include &lt;Adafruit_NeoPixel.h&gt;
+#include &lt;FastLED.h&gt;
 
 #define LED_PIN   6    // the strip's DIN wire goes to pin 6
-#define NUM_LEDS  16   // how many lights are on the strip
+#define NUM_LEDS  36   // how many lights are on the strip
 
-Adafruit_NeoPixel strip(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
+CRGB leds[NUM_LEDS];   // one spot in memory for each light
 
 int shift = 0;   // 0 or 1: which lights are red this time
 
 void setup() {
-  strip.begin();
-  strip.setBrightness(80);
-  strip.clear();
-  strip.show();
+  FastLED.addLeds&lt;WS2812B, LED_PIN, GRB&gt;(leds, NUM_LEDS);
+  FastLED.setBrightness(80);  // 0 = off, 255 = brightest
+  FastLED.clear();            // start with every light off
+  FastLED.show();
 }
 
 void loop() {
   for (int i = 0; i &lt; NUM_LEDS; i++) {
     // % gives the remainder: even numbers % 2 = 0, odd numbers % 2 = 1
     if ((i + shift) % 2 == 0) {
-      strip.setPixelColor(i, strip.Color(255, 0, 0));      // red
+      leds[i] = CRGB(255, 0, 0);      // red
     } else {
-      strip.setPixelColor(i, strip.Color(255, 255, 255));  // white
+      leds[i] = CRGB(255, 255, 255);  // white
     }
   }
 
-  strip.show();
+  FastLED.show();
   delay(500);          // wait half a second
 
   shift = 1 - shift;   // flip 0 to 1 (or 1 to 0) so the stripes march
@@ -60,7 +60,7 @@ void loop() {
 
     <div class="tip">
       <strong>Try it:</strong> Change <code>delay(500)</code> to make the stripes march faster or slower.
-      Or swap white for green, <code>strip.Color(0, 255, 0)</code>, to make Christmas colours!
+      Or swap white for green, <code>CRGB(0, 255, 0)</code>, to make Christmas colours!
     </div>
 
     <div class="nextprev">
